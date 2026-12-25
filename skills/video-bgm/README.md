@@ -46,3 +46,7 @@ python3 scripts/bgm_tool.py mix-preview \
 ```
 
 > 也支持通过环境变量 `VIDEO_BGM_DIR`（本地纯器乐文件夹）与 `VIDEO_BGM_CATALOG`（默认 `bgm_catalog.json` 路径）省去每次手传路径参数。
+
+---
+
+> **出处**：东木开源工具箱 [`woshidongmu/dongmu-skill`](https://github.com/woshidongmu/dongmu-skill)（全网同名「**我是东木**」）｜安装整套工具或串联上下游工作流可在 Agent 中输入 `/dongmu`｜使用条款见仓库根目录 [LICENSE](../../LICENSE)。

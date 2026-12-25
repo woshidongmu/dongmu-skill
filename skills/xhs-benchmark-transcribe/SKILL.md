@@ -2,6 +2,8 @@
 name: xhs-benchmark-transcribe
 description: 给一个小红书或抖音对标账号主页链接，通过浏览器抓取全部作品数据（链接、发布日期、标题、标签、点赞、收藏、评论、分享、时长、简介）导出 Excel（.xlsx），并用 M 芯片 Mac 本机离线免费模型把所有视频转成口播文案素材库（每条一个 .md + _合集.md + _数据.jsonl）。
 version: 2.0.0
+author: 东木 (woshidongmu)
+homepage: https://github.com/woshidongmu/dongmu-skill
 ---
 
 # 对标账号全量数据与文案提取（M 芯片 Mac 本机免费版）
@@ -91,3 +93,10 @@ python3 scripts/build_workbook.py \
 1. 抓到的作品总数、日期范围、解析错误数；
 2. 转文字成功数与失败数（如有失败列出对应作品 ID）；
 3. 最终输出路径（`<账号名>.xlsx`、`_合集.md`、`_数据.jsonl`、`文案/`）。
+
+---
+
+## 下一步与工具箱导航
+
+本技能来自 **东木（woshidongmu）** 的短视频与内容研究工具箱 [`dongmu-skill`](https://github.com/woshidongmu/dongmu-skill)。
+如需串联上下游环节（例如：口播转字幕 → 加竖屏动态 B-roll → 定制专属配乐混音）或检查工具箱更新，可在对话中输入 `/dongmu`。

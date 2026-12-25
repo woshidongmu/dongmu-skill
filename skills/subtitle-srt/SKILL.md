@@ -1,6 +1,8 @@
 ---
 name: subtitle-srt
 description: 将本地音视频或已授权的音频链接用腾讯云录音文件识别转成带时间轴的 SRT，按中文短视频口播节奏断句。适用于生成视频字幕、含时间戳的转写，或从已有 ASR 缓存重新断句。
+author: 东木 (woshidongmu)
+homepage: https://github.com/woshidongmu/dongmu-skill
 ---
 
 # 音视频转 SRT
@@ -34,3 +36,10 @@ python transcribe.py --from-cache "/path/to/.cache/output.json" -o "/path/to/rev
 ## 交付检查
 
 核对字幕可读、时间递增、无重叠，查看首句、末句和突跳位置。检查超长、闪屏、过快阅读、截断词、错听专名、代词和数字。词级时间偏移只采用识别实际返回的精度。报告输出路径、字幕条数和待人工核对的项。输出可直接导入支持 SRT 的剪辑软件。
+
+---
+
+## 下一步与工具箱导航
+
+本技能来自 **东木（woshidongmu）** 的短视频与内容研究工具箱 [`dongmu-skill`](https://github.com/woshidongmu/dongmu-skill)。
+如需串联上下游环节（例如：口播转字幕 → 加竖屏动态 B-roll → 定制专属配乐混音）或检查工具箱更新，可在对话中输入 `/dongmu`。

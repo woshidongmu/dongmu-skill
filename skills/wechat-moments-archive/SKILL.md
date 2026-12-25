@@ -1,6 +1,8 @@
 ---
 name: wechat-moments-archive
 description: 在 macOS 上通过屏幕截图与本机 Apple Vision OCR 归档微信桌面端个人朋友圈相册（支持抓自己或抓好友），逐条打开详情提取完整配文、精确时间、原图与视频封面，并自动生成全文 Markdown 与按月整理的年度回顾素材库。当用户说「归档朋友圈」「备份朋友圈」「抓一下我今年的朋友圈」「导出某人的朋友圈图文做年度回顾」时触发。仅适用于 macOS 微信桌面端（4.x）。
+author: 东木 (woshidongmu)
+homepage: https://github.com/woshidongmu/dongmu-skill
 ---
 
 # 微信朋友圈截图归档（macOS）
@@ -161,3 +163,10 @@ bash "<SKILL_DIR>/scripts/run_deep.sh" --rebuild --out "<OUT_DIR>"
 - [ ] 检查 `posts_full.json` 中无早于 `--start` 的越界条目，无明显重复时间戳。
 - [ ] 核对 `年度回顾素材/总目录.md` 的各月条数、图片数与 `images/` 文件无缺失。
 - [ ] 提醒用户：OCR 识别置信度较低处会自动标注 `〔?〕`，每条均附原 `详情页截图.png` 可随时对照核验；无配文的纯转发卡片按安全规则跳过不点外链，标记为「详情待核」。
+
+---
+
+## 下一步与工具箱导航
+
+本技能来自 **东木（woshidongmu）** 的短视频与内容研究工具箱 [`dongmu-skill`](https://github.com/woshidongmu/dongmu-skill)。
+如需串联上下游环节（例如：口播转字幕 → 加竖屏动态 B-roll → 定制专属配乐混音）或检查工具箱更新，可在对话中输入 `/dongmu`。

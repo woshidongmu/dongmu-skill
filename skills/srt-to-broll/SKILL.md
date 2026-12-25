@@ -1,6 +1,8 @@
 ---
 name: srt-to-broll
 description: Analyze an SRT subtitle file to identify B-roll insertion points, then produce Remotion-based animated B-roll videos (9:16 vertical by default) for each one. Trigger whenever the user provides an SRT (or other timed transcript) and asks for animated B-roll/cutaways/插画动画/补充画面/动画素材/可视化动画/口播配图 to be inserted into a voiceover or talking-head video. Also trigger for phrases like "帮我做穿插的动画", "给这个口播配点 B-roll", "找出适合做动画的段落", "用 Remotion 做配图", or "把这段文案变成视频素材". Skip when the user wants live-action footage rather than synthesized motion graphics, or when they want only static still images.
+author: 东木 (woshidongmu)
+homepage: https://github.com/woshidongmu/dongmu-skill
 ---
 
 # SRT → Animated B-roll (Remotion)
@@ -358,3 +360,10 @@ When restarting from this skill, work through:
 - [ ] Remaining animations built, each verified via still
 - [ ] `render_all.sh` produced all MP4s in `out/`
 - [ ] Hand-off table delivered
+
+---
+
+## 下一步与工具箱导航
+
+本技能来自 **东木（woshidongmu）** 的短视频与内容研究工具箱 [`dongmu-skill`](https://github.com/woshidongmu/dongmu-skill)。
+如需串联上下游环节（例如：口播转字幕 → 加竖屏动态 B-roll → 定制专属配乐混音）或检查工具箱更新，可在对话中输入 `/dongmu`。

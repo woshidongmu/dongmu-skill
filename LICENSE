@@ -1,21 +1,75 @@
-MIT License
+# dongmu-skill 版权与使用条款
 
-Copyright (c) 2026 Dongmu (woshidongmu)
+版权所有 © 2026 东木（woshidongmu）。保留所有权利。
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+生效版本：v1.1.0（2026-12-25）
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+## 中文条款
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+### 1. 版权归属
+
+1.1 本仓库（`woshidongmu/dongmu-skill`）中的全部内容，包括但不限于 Skill 文件、提示词、脚本代码、模板、配置与说明文档，版权均归东木（woshidongmu）所有，保留所有权利。
+
+1.2 除本条款明确授予的使用许可外，作者不授予任何其他明示或默示权利。
+
+### 2. 有限使用许可（个人与自有业务免费）
+
+在遵守本条款第 3 条限制的前提下，作者授予你以下非独占、不可转让、不可再许可的免费权利：
+
+2.1 阅读本仓库中的 Skill、脚本与文档。
+
+2.2 通过 `npx skills add`、`claude plugin` 或手动复制等方式，将本仓库中的 Skill 安装到你自己的设备上使用。
+
+2.3 在你的个人创作、自营账号或自有业务中免费使用本仓库中的 Skill，包括使用其生成的产出物（如字幕、动态画面、配乐混音、对标分析表、归档文稿等）发布内容或获得商业收入。
+
+2.4 在为你自己的客户提供代剪辑、代运营、策划或咨询服务时使用本仓库中的 Skill，并将生成的具体业务产出物交付给客户（但不得将 Skill 源文件或工具包本身直接提供或转售给客户）。
+
+2.5 在你自己的设备上修改 Skill 以适配个人工作流，修改后的版本仅供你自己内部使用。
+
+### 3. 禁止事项
+
+未经作者事先书面许可，任何个人或机构不得：
+
+3.1 转载、镜像或二次分发本仓库内容，包括搬运发布到其他代码仓库、网盘、社群、网站或内容平台。
+
+3.2 将本仓库全部或部分内容打包进其他 Skill 合集、AI 工具包、培训课程、训练营、陪跑服务或作为引流赠品提供。
+
+3.3 出售本仓库内容本身，或以付费门槛（如付费群、付费专栏、代安装收费等）向他人提供本仓库内容。
+
+3.4 公开发布基于本仓库内容修改、改名或换壳的衍生版本。
+
+3.5 去除、隐藏或修改本仓库文件、脚本及说明中的作者署名、仓库链接与版权声明。
+
+3.6 使用本仓库内容训练、微调或蒸馏商业人工智能模型。
+
+直接分享本仓库的官方 GitHub 链接（`https://github.com/woshidongmu/dongmu-skill`）不受本条限制。
+
+### 4. GitHub 平台上的浏览与 Fork
+
+4.1 GitHub 服务条款允许的公开浏览与个人 Fork 不受影响，但 Fork 后的副本仍受本条款第 2 条与第 3 条约束，不因 Fork 获得再分发或商业打包权利。
+
+### 5. 许可终止与免责声明
+
+5.1 一旦违反本条款任一规定，第 2 条授予你的使用许可自动终止。
+
+5.2 本仓库内容按“原样（AS IS）”提供，不附带任何明示或默示担保；使用者应自行确保所处理的音视频、图文及平台账号操作符合相关平台规则与法律法规。
+
+### 6. 版本过渡与适用法律
+
+6.1 本条款自 `v1.1.0` 起适用于该版本及后续发布的所有版本（此前初始提交 `v1.0.0` 已授予的权利按发布当时状态处理）。
+
+6.2 本条款适用中华人民共和国法律。中英文译本不一致时，以中文条款为准。
+
+### 7. 商业授权与联系
+
+7.1 培训机构教学使用、企业团队打包分发或其他商业合作授权，请发邮件联系：**191566077@qq.com**。
+
+---
+
+## English Summary (Translation)
+
+Copyright © 2026 Dongmu (woshidongmu). All rights reserved.
+
+1. **Free Limited Use**: You may install, use, and locally customize the Skills in `woshidongmu/dongmu-skill` free of charge for personal projects, your own content channels, or delivering final media/reports to your own clients.
+2. **Restrictions**: Without prior written permission from the author, you may NOT redistribute, mirror, re-upload, sell, or bundle any files from this repository into other Skill collections, courses, paid communities, or lead-magnet giveaways; publicly release modified/rebranded versions; remove author attribution; or use the contents for AI model training. Sharing the direct link to `https://github.com/woshidongmu/dongmu-skill` is always welcome.
+3. **Commercial Licensing & Contact**: For training, enterprise bundling, or commercial licensing inquiries, please contact **191566077@qq.com**. The Chinese version of these terms governs in case of any discrepancy.

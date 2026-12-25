@@ -47,3 +47,7 @@ python transcribe.py --from-cache "/path/to/.cache/example.json" -o "/path/to/re
 - 终端提示找不到凭证时，检查两个变量是否对当前 Python 进程可见。服务返回错误码时，按控制台回执检查权限、引擎或源文件。
 
 让 AI 代跑时，可以说「用 `$subtitle-srt` 把这段录音转成 SRT，保持原词，把最长和读起来过快的字幕标出来」。音频、字幕和缓存由使用者保存和删除。
+
+---
+
+> **出处**：东木开源工具箱 [`woshidongmu/dongmu-skill`](https://github.com/woshidongmu/dongmu-skill)（全网同名「**我是东木**」）｜安装整套工具或串联上下游工作流可在 Agent 中输入 `/dongmu`｜使用条款见仓库根目录 [LICENSE](../../LICENSE)。

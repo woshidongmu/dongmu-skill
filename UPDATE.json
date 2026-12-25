@@ -1,0 +1,5 @@
+{
+  "version": "1.1.0",
+  "notice": "新增 /dongmu 短视频工作流总调度台，支持多技能串联、24h 静默更新提醒与视频编号同款玩法",
+  "details_url": "https://github.com/woshidongmu/dongmu-skill/commits/main"
+}

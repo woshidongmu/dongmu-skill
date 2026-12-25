@@ -27,3 +27,7 @@
 ```text
 我有一份口播字幕 /path/to/video.srt，请用 srt-to-broll 分析哪里适合加穿插动画，先挑出最值得做的片段给我确认，再做 3 个示范动画看看风格。
 ```
+
+---
+
+> **出处**：东木开源工具箱 [`woshidongmu/dongmu-skill`](https://github.com/woshidongmu/dongmu-skill)（全网同名「**我是东木**」）｜安装整套工具或串联上下游工作流可在 Agent 中输入 `/dongmu`｜使用条款见仓库根目录 [LICENSE](../../LICENSE)。

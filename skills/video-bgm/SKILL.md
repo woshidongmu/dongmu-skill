@@ -2,6 +2,8 @@
 name: video-bgm
 description: >-
   为口播、人物故事、Vlog 与深度短视频匹配、AI 原创定制并混音专属背景音乐（BGM）。拒绝多条视频机械套用同一首“通用 BGM”，根据单条文案的情绪弧线、题材气场与成片精确时长，执行「AI 满时长零循环纯器乐定制 + 本地纯器乐备选配对 + ebur128 真实 LUFS 响度对齐 + 2600Hz 人声让位与动态侧链闪避混音」完整闭环。当用户说“配 BGM / 换配乐 / 做专属配乐 / BGM 太单一 / 给这几条视频配音乐 / AI 原创配乐”时使用。
+author: 东木 (woshidongmu)
+homepage: https://github.com/woshidongmu/dongmu-skill
 ---
 
 # video-bgm：短视频内容原生配乐与响度闪避工作流
@@ -94,3 +96,10 @@ python3 scripts/bgm_tool.py scan \
   - 深夜复盘 / 极简独白毛毡钢琴：**`-9.5 ~ -10.0 dB`**（更内敛，气口处自然托底）；
   - 户外无口播空镜或情绪留白片段：包络会自动回升至 `1.0x` 不闪避。
 - **交付必带信息**：说明每条视频的主配乐配器、BPM、时长、`gain_db` 设定、实测 LUFS 与备选曲目；若使用了 AI 音乐画布生成，一并附上画布链接便于复用与微调。
+
+---
+
+## 下一步与工具箱导航
+
+本技能来自 **东木（woshidongmu）** 的短视频与内容研究工具箱 [`dongmu-skill`](https://github.com/woshidongmu/dongmu-skill)。
+如需串联上下游环节（例如：口播转字幕 → 加竖屏动态 B-roll → 定制专属配乐混音）或检查工具箱更新，可在对话中输入 `/dongmu`。
