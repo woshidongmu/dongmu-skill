@@ -1,15 +1,4 @@
 {
-  "_comment": "Sensitive-word substitutions for vertical-format 口播 subtitles. Order matters — longer phrases come first so they match before shorter prefixes. Edit freely; the script reloads this file on every run.",
-  "substitutions": [
-    ["投资理财", "tzlc"],
-    ["投资课程", "tzkc"],
-    ["投资", "tz"],
-    ["理财", "lc"],
-    ["财富", "cf"],
-    ["财务", "c务"],
-    ["财经", "cj"],
-    ["保险", "bx"],
-    ["课程", "kc"],
-    ["毒药", "dy"]
-  ]
+  "_comment": "Optional sensitive-word substitutions for vertical-format 口播 subtitles. Empty by default so normal transcripts stay untouched. Add [\"原词\", \"替换词\"] pairs only when a specific platform/niche requires light desensitization (longer phrases first).",
+  "substitutions": []
 }

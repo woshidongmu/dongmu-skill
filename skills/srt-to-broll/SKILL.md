@@ -1,47 +1,108 @@
 ---
 name: srt-to-broll
-description: Analyze an SRT subtitle file to identify B-roll insertion points, then produce Remotion-based animated B-roll videos (9:16 vertical by default) for each one. Trigger whenever the user provides an SRT (or other timed transcript) and asks for animated B-roll/cutaways/插画动画/补充画面/动画素材/可视化动画/口播配图 to be inserted into a voiceover or talking-head video. Also trigger for phrases like "帮我做穿插的动画", "给这个口播配点 B-roll", "找出适合做动画的段落", "用 Remotion 做配图", or "把这段文案变成视频素材". Skip when the user wants live-action footage rather than synthesized motion graphics, or when they want only static still images.
+description: 分析 SRT 字幕筛选真正有视觉信息增量的口播节点，用 Remotion 批量生成 9:16 竖屏极简图形化动态 B-roll（慢呼吸逐句锁拍 + 内容原生视觉隐喻 + 完整句界与底部字幕安全净空）。当用户提供 SRT 或带时间戳逐字稿，要求制作穿插动画、动态信息图、口播配图、概念可视化或 B-roll（如“帮我做穿插的动画”“给这段口播配点 B-roll”“找出适合做动画的段落”“用 Remotion 做竖屏素材”）时触发。若用户明确只要实拍真人视频素材或纯静态单张海报则跳过。
+version: 2.0.0
 author: 东木 (woshidongmu)
 homepage: https://github.com/woshidongmu/dongmu-skill
 ---
 
-# SRT → Animated B-roll (Remotion)
+# SRT → 竖屏极简图形化动态 B-roll（Remotion 2.0）
 
-End-to-end pipeline that turns a Chinese (or English) SRT into a directory of 9:16 vertical animated B-roll MP4s, each named with the suggested insertion timecode. Designed for talking-head / 口播 creators who want concept-illustrating cutaways without filming or licensing stock footage.
+把一份中文（或英文）口播 `.srt` 字幕，转化成一组**按建议插入时间码命名、声画逐拍锁死、不挡原片底部字幕**的 `9:16`（`1080×1920`）竖屏动态信息图 `.mp4`。
 
-This skill captures a production-tested Remotion B-roll workflow and is reusable for any talking-head script.
+本技能凝结了多账号数十条高完播口播短视频的终审定标手艺，核心目标是让动态 B-roll 成为**帮观众「0.5 秒一眼看懂逻辑关系」的视觉外脑**，彻底告别廉价快闪模板与密字 PPT 表格。
 
-## When to use
+---
 
-Trigger on any request that boils down to *"take this voiceover transcript and make me animation clips I can cut into the video"*. Examples:
+## 一、双关口标准工作流（严禁跳过确认直接盲渲全片）
 
-- "我有一段 srt，帮我分析哪里适合做 B-roll，然后用 Remotion 做出来"
-- "给我这段口播配点穿插的动画"
-- "做几个解释性的小动画，每分钟两三个就行"
-- "把这段文案的关键概念可视化"
-- "用 Remotion 做竖屏视频素材"
-
-If the user already has a Remotion project, work inside it. If not, scaffold one (see Step 0).
-
-## High-level pipeline
-
-```
-SRT ──► (1) THEME + AUDIENCE
-         (2) B-ROLL CANDIDATES (with timecode, motivation, animation concept)
-         (3) STYLE CONFIRMATION (palette, density, ratio)
-         (4) REMOTION PROJECT (scaffold or open)
-         (5) BUILD 2-3 STYLE-DEFINING ANIMATIONS FIRST
-         (6) USER REVIEWS → CONFIRM STYLE
-         (7) BUILD REMAINING ANIMATIONS
-         (8) RENDER ALL → out/B##_t<HH-MM-SS>_<slug>.mp4
+```text
+读取 SRT ──► (1) 提炼主题、受众与建议条数（宁精勿滥）
+             (2) 输出「完整句界 B-roll 候选表」（起止秒数 / 原文句界 / 原生视觉隐喻 / 逐拍锁拍点）
+             (3) 【关口 A】与用户确认选点、底色风格（默认人文深暖乌木金 / 可选科技深色或浅色纸墨）
+             (4) 初始化或打开现有 Remotion 工程，拷入 boilerplate 基础组件
+             (5) 先开发 2～3 个代表性样片，用 remotion still 抽关键锁拍静帧自检并展示给用户
+             (6) 【关口 B】用户确认视觉质感与留白后，开发剩余动画
+             (7) 批量渲染至 out/B##_t<HH-MM-SS>_<slug>.mp4 + 执行交付前双门禁核验
 ```
 
-Do NOT skip step 6. Building all animations before user confirms style wastes hours of work.
+> **铁律**：未经过【关口 A 选点确认】与【关口 B 样片风格确认】前，不要一口气把十几个动画全写完，避免风格返工浪费大量时间。
 
-## Step 0 — Scaffold (only if no Remotion project exists)
+---
+
+## 二、六大实战创作铁律（核心审美与导演心法）
+
+### 铁律 1 · 零信息增量不硬塞，把情绪与最终定论还给讲述者眼神
+- **密度上限而非配额**：每分钟 `2–3` 段只是**天花板**，绝不是必须凑满的指标。一条 2 分钟的口播，精选 `3–4` 段真正一针见血的可视化节点，完播表现远优于硬塞 8 段平庸字卡；当用户说「只做最适合的 / 精选」时，主动砍半。
+- **哪些必须跳过（把画面留给真人眼神）**：
+  - ❌ 开场寒暄与引入（“今天跟大家聊一件事”“最近看了一份报告”）
+  - ❌ 纯序号过渡句（“第一点”“接下来我们看第二个问题”）
+  - ❌ 第一人称情绪共情、亲历感受与脆弱时刻（真人的微表情与眼神无可替代）
+  - ❌ 片尾互动号召与**总结收束的最后一句定论**（总结性图卡必须在讲述者开口说最后一句核心定论**之前**切回真人主镜，绝不让黑底图卡抢走本人落槌的眼神）。
+- **哪些真正值得做 B-roll**：
+  - ✅ 听觉难以瞬间算清的**关键数字、比例、成本与跨度对比**
+  - ✅ 讲述者亲口打出的**具象物理/生活比喻**（窄管快流、滤网、雪球、天花板、定海锚）
+  - ✅ **权重反转与路径取舍**（同样选校，就业型城市＞排名，读博型专排＞城市）
+  - ✅ **多阶跃迁或因果闭环**（从用工具 ⇢ 有判断 ⇢ 给方案；A 孕育 B 导出 C）
+  - ✅ **首次抛出的核心新概念锚词**。
+
+### 铁律 2 · 100% 完整语法句界 & 1 条 B-roll 只讲 1 个念头
+- **完整语法句界（杜绝半句腰斩）**：每段 B-roll 的建议切入点 `start` 与切出点 `end`，**必须严格落在完整句子或独立分句的语法边界**（贴合句间真实换气停顿）。严禁在主谓之间、动宾之间（如“一直在尝试｜各种小项目”）或连词半途切入/切出。
+- **默认时长 `5–10 秒`（`150–300` 帧 @30fps）**：不要把一段 25 秒的长论述整段盖满同一张图（超过 5 秒没有新视觉增量观众就会划走）；退出直接整数帧干净硬切回真人，**不在片尾做黑场淡出**，防止剪辑叠轨时产生半透明鬼影。
+- **1 条 B-roll = 1 个念头**：如果一段口播连续讲了两件事（例如“它有两个天然优势：第一是数据懂你，第二是生态覆盖”），必须拆成 `B03a` 和 `B03b` 两段各自独立的单焦点动画，绝不把两套图形硬挤进同一屏抢视觉中心。
+
+### 铁律 3 · 统一审美底色，严禁图形模板固化（原生语义隐喻优先）
+- **统一的是品牌视觉底色**：
+  - **人文深暖乌木香槟金（`variant="warm"`，默认首选）**：深暖乌木琥珀呼吸暗幕（`#11100e` → `#1a1714`）+ 香槟金（`#e2c68a` / `#f2e4b8`）+ 暖白（`#f7f3eb`）+ 宋体与无衬线混排。专为真人口播设计，切入时与室内暖光人像色温自然衔接，毫无冷死黑 PPT 的割裂感；
+  - **科技深色（`variant="tech"`，硬核科技/代码题材可选）**：深海暗蓝（`#070b1f`）+ 青色（`#22d3ee`）+ 琥珀强调色。
+- **千变万化的是内容原生视觉隐喻（Bespoke Visual Metaphor）**：
+  - **严禁偷懒把所有内容退化成“不是天平称重，就是三行字方框表”！**
+  - 每动手写一段新 B-roll 前，先提炼台词背后的**物理 / 空间 / 心理关系**原生设计 SVG 与几何运动。常见高质感原生隐喻启发：
+    - *信息过载与深度思考* → 左侧纷杂噪点流撞上中轴细金光学狭缝，右侧穿透出唯一纯粹金束（见 `example_bespoke_metaphor.tsx`）；
+    - *人与人互相激发* → 一枚微光粒子靠近并柔和点亮周围暗淡星点的共振波纹；
+    - *视野与认知破界* → 同心圆星轨由内向外逐层破开虚线边界；
+    - *慢积累 vs AI 瞬时爆发* → 上方漫长等距日历刻度 vs 下方瞬时坍缩脉冲轨；
+    - *外部不确定性与内心定力* → 外圈湍流旋转弧线中，中心罗盘指针稳稳归零锁死；
+    - *打破年龄/常规束缚* → 自由流光扫过并逐格消融死板的刻度标尺。
+- **4 类基础几何骨架（仅当台词确属对应纯逻辑结构时按需选用，同一条视频内严禁连续重复同一种）**：
+
+| 几何骨架类型 | 视觉形态与运动语法 | 仅限适用的口播语境 | 单屏字数硬上限 |
+|---|---|---|---:|
+| **动态精密天平** | 钻石支点 + 横梁柔和倾转压下 + 大小对比双圆盘 + 中轴鎏金 `＞` | 二选一权重取舍、条件反转、两条路径优劣对比（见 `example_weight_balance.tsx`） | `≤ 16 字` |
+| **三岔流光路线图** | 左侧起点光环 → 三条三阶贝塞尔曲线流光生长 → 右侧三枚简短胶囊逐行点亮 | 三类人群 / 三种情况分流对号入座 | `≤ 22 字` |
+| **三阶攀升光柱** | 底部基线 + 三根高度递增圆顶渐变光柱逐拍升起 + 飞跃虚线弧与 `⇢` | 能力门槛跨代升级、三步进阶台阶 | `≤ 18 字` |
+| **中轴因果递进链** | 垂直中轴光轨 + 自上而下逐级放大的三枚圆环徽章 + 向下灌注流光金珠与 `↓` | A 孕育 B、B 导出 C 的底层护城河推导 | `≤ 18 字` |
+
+### 铁律 4 · `1.3~2.4s` 慢呼吸物理缓动 + 逐句吐字锁拍（防抢跑剧透）
+- **停用 `0.4~0.7s` 急促过冲弹簧**：快闪回弹会让知识/商业口播显得廉价浮躁。统一使用 `boilerplate/motion.ts` 提供的 **`cueProgress(frame, fps, cueSec, durationSec)`**（默认 `1.3s ~ 2.4s` 三次缓出 `narrativeEase` 或高阻尼微弹簧 `softSpring`），同时背景自带 `1.000 → 1.026` 浮点呼吸慢推（`ambientScale`）。
+- **话没说到绝不提前亮，绝不逆语序亮图**：
+  - 将本段 SRT 内各关键分句相对于本段 `start` 的真实开口秒数作为 `cueSec` 传入；
+  - **反面教训纠正**：若口播第 `0.35s` 先讲旧做法「求稳守成」，第 `3.40s` 才讲新做法「小步试错」，第 `4.65s` 下结论——哪怕「小步试错」排版在画面左侧，也必须在 `0.35s` 先亮右盘、`3.40s` 再亮左盘、`4.65s` 压下横梁亮出 `＞`，声画节奏严丝合缝。
+
+### 铁律 5 · 图大于字（单屏 `≤ 18–20` 字）与 `9:16` 竖屏安全区硬红线
+- **单屏字数硬上限 `≤ 18–20` 字（视觉占比 `≥ 85%`）**：
+  - 原片底部已经有烧录口播字幕！B-roll 绝不能做成“把字幕放大重抄一遍”或“塞满 45 个字的多栏说明文表格”（观众边听边看 6 秒根本读不完，只会产生阅读压力）。
+  - 砍掉所有解释性长句、副词和多余英文副标，只提炼 **2–4 字核心锚词**，配合几何体量对比与高辨识度关系符（`＞`、`＋`、`↓`、`⇢`、`×`）。
+- **`1080×1920` 竖屏四重空间安全区（写样式必守）**：
+  1. **顶部避让区（`y < 110px`）**：留空避开手机状态栏与平台顶栏；如需极简语境轻标，使用 `<BrollFrame eyebrow="...">` 置于 `y ≈ 148px`（无黑框细金游丝轻标，无强需求不加）。
+  2. **核心图形舞台（`y = 220..1220px`）**：所有主视觉、几何图形与锚词必须完整收束在此区域内！
+  3. **底部原片字幕黄金净空（`y = 1380..1920px`）**：**严禁在此区域放置任何主图形、卡片或底部大字结论！** 口播原片的胸口/下部字幕（通常在 `y = 1380..1550`）与底部人名条（`y = 1650..1760`）会叠加在 B-roll 之上或紧接前后帧，上方图形底沿必须与 `y = 1380` 保留 **`≥ 160–220px` 呼吸净空**。
+  4. **右侧互动栏避让（`x ≤ 935px`）**：左右常规边距 `x ≥ 72px`，且右侧关键文字/节点不要超过 `x = 935px`，避免被视频号 / 抖音 / 小红书右侧头像、点赞、评论、收藏图标遮挡。
+
+### 铁律 6 · 工程渲染避坑红线
+- **汉字禁重度霓虹光晕**：中文字笔画密集，对正文或核心汉字使用 `≥ 16px` 彩色 `textShadow` 光晕会导致笔画糊成一团雾；汉字只用克制的深色微柔影（如 `0 2px 8px rgba(0,0,0,0.55)`），发光效果仅限线条、圆环节点或单字符符号。
+- **严禁使用系统 Emoji 字符（🛒 🚕 💡 等）**：Remotion 使用无头 Chromium 渲染，默认不含系统彩色 Emoji 字体，会直接渲染成空方框 `□`；一律使用内联矢量 `<svg>` 线性图标或简短中文锚词。
+- **数据与图解诚实性**：涉及统计倍率或研究结论时核对原文口径，示意图解保持示意属性，不冒充真实历史影像。
+
+---
+
+## 三、分步执行指南
+
+### 第 0 步：初始化 Remotion 工程（仅在当前无现成工程时执行）
+
+在非交互终端用 `expect` 自动创建空白 Tailwind 模板并安装字体包，随后拷入本技能自带的 `boilerplate/` 组件：
 
 ```bash
-# Interactive prompts: Blank template, pm=npm, Tailwind=Yes, agent-skills=No
 expect <<'EOF'
 set timeout 600
 spawn npx create-video@latest remotion-app --blank --pm=npm
@@ -56,310 +117,76 @@ npm install
 npm install @remotion/google-fonts
 ```
 
-Then drop in the **boilerplate files** listed in `boilerplate/` next to this SKILL.md (color palette, font loader, BgGrid, BrollFrame).
+将本技能同级 `boilerplate/` 目录下的模板拷入工程：
+- `colors.ts`、`fonts.ts`、`motion.ts` → `src/theme/`
+- `BgGrid.tsx`、`BrollFrame.tsx` → `src/components/`
+- `Root.tsx.template` → `src/Root.tsx`
+- `render_all.sh.template` → `./render_all.sh`（执行 `chmod +x render_all.sh`）
 
-## Step 1 — Read SRT and propose theme + audience
+### 第 1 & 2 步：读取 SRT 并提交「完整句界 B-roll 候选表」（关口 A）
+
+完整读取 `.srt` 后，先向用户简洁输出：
+1. **视频核心命题与目标受众**（1～2 句）及总时长；
+2. **建议精做条数**（遵循宁精勿滥原则）；
+3. **候选插入点清单表格**：
+
+| 序号 | 完整句界时间码 (`start–end`) | 覆盖原句锚点（首尾完整句） | 原生视觉隐喻 / 几何构想 | 逐拍锁拍点 (`cueSec`) | 单屏总字数 |
+|---|---|---|---|---|---:|
+| `B01` | `00:00:27 – 00:00:34` (7.0s) | “面对每天涌来的噪音…穿透出真问题” | 光学狭缝过滤杂散噪点流，刺出唯一金束 | `0.2s` 噪点 → `2.1s` 狭缝合拢 → `4.1s` 真问题 | 9 字 |
+
+同时请用户拍板确认三件事（不绑定特定客户端专属工具，直接用清晰选项询问）：
+- **候选删留**：这几个插入点是否准确？有没有想删减或增补的段落？
+- **视觉底色**：默认用**人文深暖乌木香槟金**（与真人口播最搭），还是切**科技深色** / **浅色纸墨**？
+- **推进节奏**：确认后先做 2～3 个样片看静帧效果，满意再批量渲染全套。
+
+### 第 3 步：样片开发与静帧自检（关口 B）
+
+按时间顺序命名组件 `src/brolls/B01_<PascalSlug>.tsx`，并在 `src/Root.tsx` 中注册 Composition ID `B01-tHH-MM-SS-Slug`。每次写完组件必跑类型检查与关键帧抽检：
 
 ```bash
-# Read the SRT first (use Read tool, not bash cat)
+npx tsc --noEmit
+# 抽取首拍、中段锁拍落槌帧与收尾稳定帧，并用读图工具肉眼检查！
+npx remotion still B01-t00-00-27-PrismFilter preview/B01_mid.png --frame=90
+npx remotion still B01-t00-00-27-PrismFilter preview/B01_end.png --frame=195
 ```
 
-Then in your response:
-
-1. **Theme:** 1-2 sentences. What is this video about?
-2. **Audience:** 1 sentence. Who is the target viewer? Adjust visual register accordingly (academic / mass / financial / hype).
-3. **Duration:** end-of-SRT timestamp.
-4. **Target B-roll count:** `floor(duration_minutes × 2.5)` unless user specified otherwise.
-
-## Step 2 — Identify B-roll candidates
-
-Scan the SRT for high-value cutaway moments. Prioritize these categories (in order):
-
-| Category | Why it's good for B-roll |
-|---|---|
-| **Numbers / stats** | Concrete, visualizable, hard to follow as pure audio |
-| **Process / step-by-step** | Sequencing is visual |
-| **Comparison / vs.** | Split-screen reads instantly |
-| **Concrete analogy** (水管/楼房/钥匙…) | Already a metaphor the speaker chose to *show* |
-| **First mention of jargon** | Anchor the term visually |
-| **Punchline / 金句** | A held title card sells the moment |
-| **Time / date references** | Calendar pages, timelines |
-| **Formula / equation** | Math notation is inherently visual; iconify each term |
-| **Data split / breakdown** (4 layers, 70/15/10/5%) | Pyramid / bar chart / dot grid |
-| **Structural insight** (ceiling, threshold, phase shift) | Diagram with axes, scale |
-
-Produce a table:
-
-| # | 时间码 (start–end) | 原文锚点 (10-30 chars) | 动画概念 (one line) | 优先级 |
-|---|---|---|---|---|
-
-### Density target — **be selective, not formulaic**
-
-A default of 2-3 B-rolls / minute is a *ceiling*, not a target. **Only pick segments where the talking-head image alone would feel flat or lose the listener.** Skip these even if they're inside the time-band:
-
-- ❌ Opening narration ("今天聊一件事", "我看了一份报告")
-- ❌ Section transitions ("第一点 / 第二点 / 接下来")
-- ❌ Personal asides ("我自己观察下来", "我也想补一句")
-- ❌ End CTAs ("评论区告诉我", "下期展开讲")
-- ❌ Generic encouragement ("加油 / 别着急 / 兄弟姐妹们")
-
-Keep these (they earn the cutaway):
-
-- ✅ Numbers, percentages, costs, ratios
-- ✅ Formulas, equations, breakdowns
-- ✅ Concrete analogies the speaker uses (puzzle vs resonance, snowball, rope, ceiling)
-- ✅ Historical cases / named people (Beatles, Pete, Berkeley)
-- ✅ Structural insights with clear visual shape (4-tier pyramid, 3-step loop)
-- ✅ Punchlines that work as title cards
-
-When the user says **"只做适合的"** or **"精选"**, cut the candidate list **in half or more** — 6-8 strong picks for a 5-6 min video beats 14 mediocre ones. Strong picks > full coverage.
-
-## Step 3 — Confirm style with the user
-
-Use `AskUserQuestion` with 2-3 questions covering:
-
-- **视觉风格** (科技深色 / 清新扁平 / 纪录片 / other)
-- **节奏密度** (per minute count — confirm step 1 estimate)
-- **推进方式** (recommend: 先做 3 个示范，再批量)
-
-Default to **科技深色风 + 9:16 vertical + 2-3 per minute + 先示范** unless told otherwise.
-
-## Step 4 — Project structure
-
-```
-remotion-app/
-├── src/
-│   ├── Root.tsx                     # registers all <Composition>s
-│   ├── theme/
-│   │   ├── colors.ts                # palette
-│   │   └── fonts.ts                 # Noto Sans SC + JetBrains Mono
-│   ├── components/
-│   │   ├── BgGrid.tsx               # animated grid + dual-color glow
-│   │   └── BrollFrame.tsx           # outer wrapper, bottom-center label
-│   └── brolls/
-│       ├── B01_<Slug>.tsx
-│       ├── B02_<Slug>.tsx
-│       └── ...
-├── out/                             # final MP4s
-├── preview/                         # PNG stills used during dev
-└── render_all.sh
-```
-
-**Naming convention:** `B##_<PascalCaseSlug>.tsx` where `##` is the **chronological position in the SRT** (01 = earliest). This keeps file listing in cut order.
-
-**Composition IDs** encode the timecode: `B05-t00-02-13-Transistor`. The render script reads these IDs and outputs `B05_t00-02-13_transistor.mp4`.
-
-## Step 5 — Animation construction rules
-
-Each B-roll is a single `.tsx` file. Wrap in `<BrollFrame label="english · slug">{children}</BrollFrame>`.
-
-### Timing — **5-10s default** (★ critical)
-
-- **30 fps**, vertical 1080×1920.
-- **Default duration: 5-10s (150-300 frames).** Editor can cut anywhere in that window.
-- Do NOT default to "spoken segment length" — that often produces 15-30s clips that overstay welcome. The B-roll is *punctuation*, not narration.
-- Exceptions where >10s is justified:
-  - **Hero / framework reveal** (e.g. 五角星 with 5 axes) — up to 12s
-  - **Multi-stage process** (3+ sequential discoveries) — up to 14s
-  - **Pure金句 hold** — up to 8s, no more
-
-#### Short B-roll = restructure, NOT rescale
-
-If you take a 20s design and just halve all frame numbers, you get stuttery garbage. A short B-roll has *different* structure:
-
-| Aspect | Long (15-30s) | Short (5-10s) |
-|---|---|---|
-| Phases | 3-4 (title → main → labels → verdict) | **1-2** (entry + hold, or entry + climax) |
-| Elements on screen | 5-8 enter sequentially | **2-3 core** elements |
-| Inter-element stagger | 30-60 frames | **6-15 frames** or fan-in simultaneously |
-| Top chip / context | slow fade-in | **visible by frame 0-12** |
-| Count-up timing | 50-80 frames | **15-25 frames** |
-| Bottom verdict line | fades in last | **cut entirely** (or move to top chip) |
-| End handling | "outro" feel | **hold/pulse** subtly — editor cuts where they want |
-
-#### 8-second template (240 frames)
-
-```
-0-12     ▸ top chip + framework grid/axis instantly present
-12-60    ▸ main visual element(s) enter via spring, tight stagger
-60-150   ▸ key motion / count-up / connection / climax
-150-240  ▸ hold with subtle pulse, loop, or particle motion
-```
-
-#### 6-second template (180 frames)
-
-```
-0-8      ▸ context already on
-8-40     ▸ hero element pops in
-40-100   ▸ secondary elements + climax
-100-180  ▸ hold
-```
-
-The first 1 second must read at a glance — viewer should already grasp "what is this about" before any animation completes. Treat anim as **emphasis**, not exposition.
-
-### Motion primitives (use these, don't reinvent)
-
-- `interpolate(frame, [a, b], [from, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })`
-- `spring({ frame: frame - delay, fps, config: { damping: 14, stiffness: 120 } })`
-- Continuous oscillation: `Math.sin(frame * 0.08) * amplitude`
-- Particle on path: `(frame * speed + i * spacing) % path_length`
-
-### Color usage
-
-Cap to 1 primary + 1 secondary + (optional) 1 accent per scene. Default mapping:
-
-- `cyan #22d3ee` — neutral / data / "信号"
-- `purple #a855f7` — secondary / older state
-- `amber #fbbf24` — payoff / 中国侧 / 胜利
-- `rose #f43f5e` — danger / 制裁 / 旧路径
-
-### Typography
-
-- Chinese: `Noto Sans SC`, weights 700/900 for titles, 400/500 for body
-- Mono / numbers / English labels: `JetBrains Mono`
-- Letter-spacing 4-8px on titles, 2-4px on body
-- Glow via `textShadow: '0 0 18px <color>aa'`
-
-### 1 B-roll = 1 idea (★★ most important)
-
-This is the deepest principle. Every other rule (visual-first, short duration, minimal text) flows from it.
-
-**Each B-roll expresses exactly one idea / one sentence / one feeling.** If your口播 segment covers two things — say "微信 AI 有两个优势：①数据 ②生态" — that's *two* B-rolls, not one with two cards.
-
-Why this matters:
-
-- **No information gain = viewer drops off.** If a B-roll is on screen for 14s but the visual stops adding info after 5s, the viewer's eyes leave. Adding a second sub-idea doesn't fix this — it just makes the visual cluttered.
-- **One idea fits a tight visual.** Two ideas fight for the frame's center; neither wins.
-- **Cuts get easier for the editor.** Editor can move a single-idea B-roll anywhere a beat of audio matches it. A multi-idea B-roll is locked to a specific stretch.
-
-**How to apply during candidate selection (Step 2):**
-
-When you see a口播 segment that covers multiple things, count the ideas. If >1, split into multiple B-rolls. Each gets:
-
-- Its own time range (carve up the spoken segment)
-- Its own ONE visual concept
-- Its own filename (B05a, B05b…)
-
-**Anti-pattern examples (from real builds):**
-
-| Bad — multi-idea | Fix — split |
-|---|---|
-| "两个天然优势：数据 + 生态" → card with both shown | W3a 数据懂你 (only DB icon) / W3b 小程序覆盖 (only grid) |
-| "金句 + 头部聚集效应" → quote card + concentration diagram below | W6a quote alone / W6b concentration alone |
-| "10亿用户 → AI → 大厂两难" → grid + chip + dilemma stack | Keep ONLY 大厂两难, drop scale and AI chip |
-| "锤子-钉子 + 芒格引用 + 钉子全屏" → all visible | Keep锤子-钉子 visual + small Munger chip |
-
-When in doubt: **"if I removed half of this, would the口播 still make sense?"** If yes — remove half.
-
-### Text budget (★ critical)
-
-**The talking-head video already has burned-in subtitles for the口播.** A B-roll is visual punctuation, not "video with text on top." Every text element competes with the subtitle for the viewer's eyes and feels heavy.
-
-**Default budget per B-roll: visual ≥ 85% of the frame, text ≤ 15%.**
-
-| Element | Default | When to keep |
-|---|---|---|
-| Top Chinese title | ❌ remove | Only if the segment has *no* visual anchor at all |
-| Mono subtitle under title | ❌ remove | Never (subtitle already says this) |
-| Body labels on every shape | ❌ remove | Replace with icons / symbols |
-| Bottom verdict / 金句 line | ❌ remove | Only if this whole B-roll IS the金句 |
-| Bottom-center frame label | ⚠️ very dim or remove | If kept, ≤ 0.4 opacity |
-
-**Keep text only when text IS the content:**
-
-- A **new term being named** ("Workload Creep", "飞轮效应", "First Principles") — the term itself is the payload
-- A **金句 quote card** — the whole B-roll is the line
-- A **number / statistic** — numbers are visual
-- A **single anchor word** ≤ 4 chars that wouldn't be obvious from the visual alone (e.g. "OVERLOAD" on a radar)
-
-**Push to visual:** scenes that explain a process, a comparison, a metaphor, a role expansion — let icons / shapes / motion carry it, no labels.
-
-### Anti-patterns
-
-- ❌ Don't use the same composition for multiple B-rolls — each gets its own file
-- ❌ Don't put English label at top-left (collides with Chinese title) — `BrollFrame` already places it bottom-center
-- ❌ Don't omit `spring`-based entrances — static appears feel cheap
-- ❌ Don't render any animation longer than user's spoken segment + 2s — wasted frames
-- ❌ Don't put a large `textShadow` (≥16px blur) on large colored Chinese body/focus text — Chinese characters are stroke-dense, the halo bleeds into the strokes and the text looks **fogged / unreadable**. Use ≤8px blur for body text. Reserve heavy glow (24-40px) only for small mono labels, single-character symbols (τ, ×), or pure decorative numbers.
-- ❌ Don't pile a Chinese title + mono subtitle + body labels + bottom verdict in the same B-roll — that's 4 text zones competing with the burned-in subtitle. Cut to one (or zero).
-- ❌ Don't write a B-roll that becomes a "subtitle restated bigger." If the口播 says it, the burned-in subtitle already shows it. The B-roll's job is to *show what the subtitle can't*.
-- ❌ Don't use emoji glyphs (🛒 🚕 🏨 etc.) — Remotion runs headless Chromium with **no system emoji font**, so emojis render as empty boxes. Use inline SVG icons or short Chinese labels (2 chars) instead.
-
-## Step 6 — Render workflow
-
-After each batch of new compositions:
-
-```bash
-npx tsc --noEmit                                          # typecheck
-npx remotion still <ID> preview/<name>.png --frame=<n>    # quick visual check
-```
-
-Read the PNG to confirm layout, fonts, overflow. Iterate until clean.
-
-For final delivery:
-
-```bash
-# render_all.sh contains an array of "id:filename" pairs.
-# After all compositions exist, run sequentially:
-./render_all.sh
-```
-
-A correctly-named output looks like:
-
-```
-out/B05_t00-02-13_transistor.mp4
-```
-
-## Step 7 — Hand-off summary
-
-End the session with:
-
-1. Path to `out/` directory
-2. Markdown table of all files with timecode + 原文锚点
-3. How to re-render single ones: `npx remotion render <composition-id> out/<file>.mp4`
-4. How to open Studio for live editing: `npm run dev`
-
-## Boilerplate files
-
-See `boilerplate/` directory alongside this SKILL.md for ready-to-copy:
-
-- `colors.ts` — full palette
-- `fonts.ts` — Noto Sans SC + JetBrains Mono loader
-- `BgGrid.tsx` — animated grid background
-- `BrollFrame.tsx` — outer wrapper with bottom-center mono label
-- `Root.tsx.template` — composition registration skeleton
-- `render_all.sh` — batch render script
-- `example_card.tsx` — a representative "stat card grid" B-roll for reference
-
-## Variants
-
-- **16:9 horizontal** — change `WIDTH=1920, HEIGHT=1080` in `Root.tsx`. Rework two-column layouts that were stacked.
-- **Light theme** — swap `bgDeep/bgMid` for `#f5f5f0/#ffffff` and `textPrimary` to `#1a1a2e` in `colors.ts`.
-- **Faster pacing (Douyin/抖音)** — halve all entrance delays and amplify glow.
-
-## Common pitfalls
-
-1. **Interactive `create-video` hangs in non-TTY shells** — use the `expect` snippet in Step 0.
-2. **Fonts not loading on first render** — Remotion 4 may emit 404 warnings; usually self-resolves after one render. If text shows fallback, wait one cycle.
-3. **Title overlapping with mono label** — `BrollFrame` puts label at bottom-center exactly to avoid this.
-4. **Wide layouts not fitting in 1080w** — for vertical, max content width is ~960px (60px side padding). Stack horizontally-arranged elements vertically.
-5. **`spring()` not visible at start** — the `frame - delay` argument can be negative; guard with `if (local < -10) return null;` to skip render entirely.
-
-## Session checklist
-
-When restarting from this skill, work through:
-
-- [ ] SRT file path obtained (or transcribe first via `subtitle-srt` skill)
-- [ ] Theme + audience + duration + count stated to user
-- [ ] B-roll candidates table presented
-- [ ] Style confirmed via `AskUserQuestion`
-- [ ] Project scaffolded (or existing one opened)
-- [ ] Boilerplate (colors/fonts/BgGrid/BrollFrame) in place
-- [ ] 3 demo animations built + stills shown to user
-- [ ] User confirmed style
-- [ ] Remaining animations built, each verified via still
-- [ ] `render_all.sh` produced all MP4s in `out/`
-- [ ] Hand-off table delivered
+**AI 必须亲自读取生成的 PNG 静帧检查**：排版是否居中舒展、底部 `y >= 1380` 是否干净留白、右侧 `x > 935` 是否避开、文字是否清晰无溢出。确认无误后发给用户过【关口 B】。
+
+### 第 4 步：全量渲染与「双门禁」交付终检
+
+用户确认样片风格后，完成剩余组件、全部抽静帧自检通过，更新并运行 `./render_all.sh` 输出全部 `.mp4`。
+
+**交付前双门禁核验（必做）**：
+1. **静态帧与字数边界复核**：逐条确认单屏字数 `≤ 20` 字、进出时间码严格对齐完整句子边界、底部字幕净空无任何图形侵入。
+2. **手机小屏 1 倍速陌生人视角盲测复核**：
+   - 提醒并按**手机竖屏 1 倍速不暂停**体感审视：每段 B-roll 切入后 **1.5 秒内观众眼睛必须有唯一视觉落点**（若同时蹦出太多元素找不到焦点，立即做减法）；
+   - **防与底部字幕重复抽查**：对三岔路线等稍密题型，确认画面上的短锚词只是结构路标，**绝未变成当句底部烧录字幕的整句/半句复述**。
+
+### 第 5 步：清爽交付汇总
+
+向用户输出：
+1. 成片目录路径 `out/`；
+2. 全部 B-roll 对位清单表（文件名、精确建议覆盖起止时间码、对应原句首尾词）；
+3. 单条微调重渲命令：`npx remotion render <CompositionID> out/<文件名>.mp4` 以及打开实时预览台命令：`npm run dev`。
+
+---
+
+## 四、内置脚手架模板清单（`boilerplate/`）
+
+技能目录下的 `boilerplate/` 提供全套可直接复制的源码（详见 [boilerplate/README.md](boilerplate/README.md)）：
+- `colors.ts` — 内置 `warmEditorial`（人文深暖乌木香槟金，默认）与 `techDark`（科技深色）双主题色盘
+- `fonts.ts` — 人文宋体回退栈 + `Noto Sans SC` + `JetBrains Mono` 加载器
+- `motion.ts` — `1.3~2.4s` 慢呼吸曲线（`narrativeEase` / `gentleInOut` / `softSpring`）、`cueProgress` 逐句吐字锁拍器与 `ambientScale` 呼吸慢推
+- `BgGrid.tsx` — 深暖同心星轨暗幕 / 科技慢漂移网格双模式背景
+- `BrollFrame.tsx` — `9:16` 竖屏安全区外框（含可选无框细金游丝眉标 `eyebrow` 与底部字幕净空规范）
+- `Root.tsx.template` — Composition 注册骨架
+- `render_all.sh.template` — 批量渲染输出 `out/B##_tHH-MM-SS_slug.mp4` 脚本模板
+- `example_bespoke_metaphor.tsx` — **原生语义隐喻标杆示范**（光学狭缝滤噪穿透出「真问题」，9 字极简 + 三拍逐句锁拍）
+- `example_weight_balance.tsx` — **基础几何骨架标杆示范**（动态精密天平，顺应口播真实语序先亮右盘、再亮左盘压下 `＞`）
+
+### 画幅与主题变体
+- **切换 `16:9` 横屏长视频**：在 `Root.tsx` 中将宽高改为 `1920×1080`，图形舞台调整为 `y = 140..820`（留出底部 `y >= 880` 横屏字幕区）。
+- **切换浅色纸墨风**：在 `colors.ts` 中将 `bgDeep / bgMid` 设为宣纸暖白 `#f6f3ec / #efeae0`，`textPrimary` 设为浓墨 `#1c1917`，`primary` 设为沉金 `#9a7b3e`。
 
 ---
 

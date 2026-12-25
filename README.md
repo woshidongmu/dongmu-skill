@@ -1,10 +1,10 @@
 # dongmu-skill
 
-[![Version](https://img.shields.io/badge/version-1.1.0-2563EB.svg?style=flat-square)](VERSION)
+[![Version](https://img.shields.io/badge/version-1.2.0-2563EB.svg?style=flat-square)](VERSION)
 [![skills.sh](https://skills.sh/b/woshidongmu/dongmu-skill)](https://skills.sh/b/woshidongmu/dongmu-skill)
 [![License](https://img.shields.io/badge/license-All%20Rights%20Reserved-16A34A.svg?style=flat-square)](LICENSE)
 
-**本次更新：** 新增 [`/dongmu`](skills/dongmu/SKILL.md) 总调度台——支持口播后期多技能串联、24 小时静默版本检测与「视频三位编号（如 `/dongmu 001`）」同款工作流。
+**本次更新（v1.2.0）：** 全面升级 [`srt-to-broll`](skills/srt-to-broll/SKILL.md) 至 v2.0（引入 `1.3~2.4s` 慢呼吸逐句锁拍、内容原生视觉隐喻、人文深暖乌木香槟金底色、完整语法句界与底部字幕安全净空），同步升级 [`subtitle-srt`](skills/subtitle-srt/SKILL.md)「一拍一重音」口播断句规范并清空默认行业避敏词。
 
 ## dongmu-skill 是什么
 
@@ -71,7 +71,7 @@ npx -y skills add woshidongmu/dongmu-skill -g --all
 | Skill | 做什么 | 依赖与运行方式 | 文档 |
 |---|---|---|---|
 | [`subtitle-srt`](skills/subtitle-srt/SKILL.md) | 音视频按中文口播短句节奏自动断句，生成带时间轴的 `.srt` 字幕，支持缓存重排与词表纠错 | Python + 腾讯云录音文件识别（需自备密钥） | [说明](skills/subtitle-srt/README.md) |
-| [`srt-to-broll`](skills/srt-to-broll/SKILL.md) | 分析 `.srt` 字幕筛选高价值可视化节点，用 Remotion 批量渲染 `9:16` 竖屏动态信息图 B-roll | Node.js + Remotion | [说明](skills/srt-to-broll/README.md) |
+| [`srt-to-broll`](skills/srt-to-broll/SKILL.md) | 分析 `.srt` 筛选真正有信息增量的完整句界节点，按语义隐喻定制慢呼吸逐句锁拍的 `9:16` 竖屏动态 B-roll | Node.js + Remotion | [说明](skills/srt-to-broll/README.md) |
 | [`video-bgm`](skills/video-bgm/SKILL.md) | 拒绝流水线通用 BGM：按情绪弧线定制纯器乐（附 8 大题材配器词典），配合 `ebur128` LUFS 实测、`2600Hz` 人声让位与动态侧链闪避一键混音 | Python + `ffmpeg`（混音需 `numpy`/`soundfile`；可选接即梦 SeedMusic） | [说明](skills/video-bgm/README.md) |
 
 ### 内容研究与素材归档

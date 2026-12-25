@@ -5,15 +5,15 @@
   },
   "metadata": {
     "description": "东木一线短视频制作、配乐混音与内容研究 AI Skills 工具箱",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "dongmu-all",
-      "description": "一键安装东木全部 Agent Skills（含 /dongmu 总调度台、字幕生成、动态 B-roll、专属配乐混音、对标转写、朋友圈归档）。",
+      "description": "一键安装东木全部 Agent Skills（含 /dongmu 总调度台、口播呼吸字幕生成、慢呼吸锁拍动态 B-roll、专属配乐混音、对标转写、朋友圈归档）。",
       "source": "./",
       "strict": false,
-      "version": "1.1.0",
+      "version": "1.2.0",
       "category": "content-production",
       "keywords": [
         "dongmu",
@@ -39,27 +39,27 @@
       "description": "东木工具箱总调度台：自动串联短视频后期与对标研究技能，支持运行视频三位编号同款工作流（如 /dongmu 001）与静默更新检查。",
       "source": "./",
       "strict": false,
-      "version": "1.1.0",
+      "version": "1.2.0",
       "category": "content-production",
       "keywords": ["dongmu", "router", "short-video", "workflow", "chinese"],
       "skills": ["./skills/dongmu"]
     },
     {
       "name": "subtitle-srt",
-      "description": "口播字幕生成器：调用腾讯云 ASR 将本地音视频转成按中文口播短句断好的 SRT 字幕，支持缓存重排与词表纠错。",
+      "description": "口播字幕生成器：调用腾讯云 ASR 将本地音视频转成按中文口播「一拍一重音」呼吸断好的 SRT 字幕，支持缓存零成本重排与词表纠错。",
       "source": "./",
       "strict": false,
-      "version": "1.1.0",
+      "version": "1.2.0",
       "category": "video-editing",
       "keywords": ["subtitle", "srt", "asr", "video-editing", "chinese"],
       "skills": ["./skills/subtitle-srt"]
     },
     {
       "name": "srt-to-broll",
-      "description": "口播 SRT 转竖屏动画 B-roll：自动从字幕筛选可视化插入点，用 Remotion 批量生成 9:16 竖屏信息动画。",
+      "description": "口播 SRT 转竖屏动态 B-roll（v2.0）：筛选完整句界高价值节点，按内容原生视觉隐喻与 1.3~2.4s 慢呼吸逐句锁拍批量渲染 9:16 Remotion 动态信息图。",
       "source": "./",
       "strict": false,
-      "version": "1.1.0",
+      "version": "2.0.0",
       "category": "video-editing",
       "keywords": ["b-roll", "remotion", "srt", "motion-graphics", "video-editing"],
       "skills": ["./skills/srt-to-broll"]

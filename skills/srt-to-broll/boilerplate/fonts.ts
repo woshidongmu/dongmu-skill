@@ -10,6 +10,8 @@ const mono = loadJetBrainsMono("normal", {
 });
 
 export const fonts = {
+  // 人文宋体优先回退栈（macOS / Windows 自带高清宋体，跨端稳健零 404）
+  serif: `"Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", "STSong", ${noto.fontFamily}, serif`,
   sans: noto.fontFamily,
   mono: mono.fontFamily,
 };

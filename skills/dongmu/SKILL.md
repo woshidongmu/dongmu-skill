@@ -23,7 +23,7 @@ homepage: https://github.com/woshidongmu/dongmu-skill
 进入本技能处理任务前，先定位本 `SKILL.md` 所在目录，运行一次静默检查脚本（24 小时最多联网 1 次，超时 3 秒自动跳过）：
 
 ```bash
-python3 "<本 SKILL.md 所在目录>/scripts/check_update.py" "1.1.0"
+python3 "<本 SKILL.md 所在目录>/scripts/check_update.py" "1.2.0"
 ```
 
 - **若有输出**：正常完成用户本轮请求后，在本次回复**最末尾**单独追加一行引用：

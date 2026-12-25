@@ -23,7 +23,7 @@ rows.json ──(scripts/build_workbook.py)──▶ <账号名>.xlsx（数据�
 
 ## 前置与边界
 
-- **浏览器抓取**：使用当前可用浏览器能力（如 Claude in Chrome 等）接管用户**已登录**的浏览器标签页。只做只读操作（导航、滚动、打开详情页、读 DOM / 嵌入状态 / meta 标签），**不点赞/评论/关注/发布，不读取 Cookie 或密码**。遇登录页、验证码或限流时立即停止并说明已抓到的范围。
+- **浏览器抓取**：使用当前可用浏览器能力（如 Claude in Chrome、Chrome DevTools MCP 或内置 Browser Agent 等）接管用户**已登录**的浏览器标签页。只做只读操作（导航、滚动、打开详情页、读 DOM / 嵌入状态 / meta 标签），**不点赞/评论/关注/发布，不读取 Cookie 或密码**。遇登录页、验证码或限流时立即停止并说明已抓到的范围。
 - **本机免费转文字**：内置脚本使用安装脚本创建的独立环境 `~/.xhs-benchmark-asr/venv/bin/python`（M 芯片 Mac + `ffmpeg` + `mlx-audio` + `Qwen3-ASR-0.6B-8bit`），零 API 费用。
 - **不主动扩写选题或改写文案**：默认只交付干净、完整、可追溯的 Excel 数据表和全量口播文案素材库，除非用户额外要求。
 

@@ -590,7 +590,7 @@ def _ring_bounds(W):
 
 
 def grid_neighbors(snap, locals_, col, lo, hi):
-    """以已识别网格格为参照，按自适应底色缝向四周补全浅底或白底网格邻格。"""
+    """以已识别网格为参照，按自适应底色缝向四周补全浅底或白底网格邻格。"""
     c, W, H = _ink(snap)
     g_lo, g_hi = _gutter_bounds(W)
     span_w = g_hi + 1

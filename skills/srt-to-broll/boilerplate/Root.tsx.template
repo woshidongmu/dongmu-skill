@@ -1,23 +1,25 @@
 import "./index.css";
 import { Composition } from "remotion";
-// import each B-roll component here ──────────────────────────────
-// import { B01_<Slug> } from "./brolls/B01_<Slug>";
+// 在此引入每一段 B-roll 组件 ──────────────────────────────────────
+// import { B01_PrismFilter } from "./brolls/B01_PrismFilter";
+// import { B02_WeightBalance } from "./brolls/B02_WeightBalance";
 // ────────────────────────────────────────────────────────────────
 
-const FPS = 30;
-const WIDTH = 1080;    // 9:16 vertical. Use 1920 for 16:9 horizontal.
-const HEIGHT = 1920;   // and 1080 for 16:9.
+export const FPS = 30;
+export const WIDTH = 1080;   // 9:16 竖屏（如需 16:9 横屏改为 1920×1080）
+export const HEIGHT = 1920;
 
-const f = (sec: number, tail = 30) => Math.round(sec * FPS) + tail;
+export const frames = (sec: number) => Math.round(sec * FPS);
 
-// Composition IDs encode suggested insertion timecode: B##-tHH-MM-SS-Slug
+// Composition ID 编码建议插入起点时间码：B##-tHH-MM-SS-Slug
 export const RemotionRoot: React.FC = () => {
+  void Composition;
   return (
     <>
       {/* <Composition
-        id="B01-t00-00-34-EntityList"
-        component={B01_EntityList}
-        durationInFrames={f(11.0)}
+        id="B01-t00-00-27-PrismFilter"
+        component={B01_PrismFilter}
+        durationInFrames={frames(7.5)}
         fps={FPS}
         width={WIDTH}
         height={HEIGHT}
