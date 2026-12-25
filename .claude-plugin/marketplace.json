@@ -1,0 +1,86 @@
+{
+  "name": "dongmu-skill",
+  "owner": {
+    "name": "woshidongmu"
+  },
+  "metadata": {
+    "description": "东木一线短视频制作、配乐混音与内容研究开源 Agent Skills 工具箱",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "dongmu-all",
+      "description": "一键安装东木全部开源 Agent Skills（字幕生成、动态 B-roll、专属配乐混音、对标转写、朋友圈归档）。",
+      "source": "./",
+      "strict": false,
+      "version": "1.0.0",
+      "category": "content-production",
+      "keywords": [
+        "short-video",
+        "subtitle",
+        "b-roll",
+        "bgm",
+        "audio-mixing",
+        "content-ops",
+        "chinese"
+      ],
+      "skills": [
+        "./skills/subtitle-srt",
+        "./skills/srt-to-broll",
+        "./skills/video-bgm",
+        "./skills/xhs-benchmark-transcribe",
+        "./skills/wechat-moments-archive"
+      ]
+    },
+    {
+      "name": "subtitle-srt",
+      "description": "口播字幕生成器：调用腾讯云 ASR 将本地音视频转成按中文口播短句断好的 SRT 字幕，支持缓存重排与词表纠错。",
+      "source": "./",
+      "strict": false,
+      "version": "1.0.0",
+      "category": "video-editing",
+      "keywords": ["subtitle", "srt", "asr", "video-editing", "chinese"],
+      "skills": ["./skills/subtitle-srt"]
+    },
+    {
+      "name": "srt-to-broll",
+      "description": "口播 SRT 转竖屏动画 B-roll：自动从字幕筛选可视化插入点，用 Remotion 批量生成 9:16 竖屏信息动画。",
+      "source": "./",
+      "strict": false,
+      "version": "1.0.0",
+      "category": "video-editing",
+      "keywords": ["b-roll", "remotion", "srt", "motion-graphics", "video-editing"],
+      "skills": ["./skills/srt-to-broll"]
+    },
+    {
+      "name": "video-bgm",
+      "description": "短视频专属配乐与响度闪避混音：按情绪弧线定制纯器乐（支持满时长零循环提示词词典），配合 ebur128 真实 LUFS 对齐、2600Hz 人声让位与动态侧链闪避输出广播级混音。",
+      "source": "./",
+      "strict": false,
+      "version": "1.0.0",
+      "category": "video-editing",
+      "keywords": ["bgm", "music", "lufs", "audio-mixing", "sidechain", "video-editing"],
+      "skills": ["./skills/video-bgm"]
+    },
+    {
+      "name": "xhs-benchmark-transcribe",
+      "description": "对标账号全量数据与口播文案提取：抓取小红书/抖音主页作品导出 Excel，并用 Apple Silicon 本机免费离线转写口播文案库。",
+      "source": "./",
+      "strict": false,
+      "version": "2.0.0",
+      "category": "content-research",
+      "keywords": ["xiaohongshu", "douyin", "benchmark", "transcribe", "content-ops"],
+      "skills": ["./skills/xhs-benchmark-transcribe"]
+    },
+    {
+      "name": "wechat-moments-archive",
+      "description": "macOS 微信朋友圈截图归档：纯截屏 + 本机 Apple Vision OCR 离线提取朋友圈图文与原图，自动生成全文 Markdown 与按月素材库。",
+      "source": "./",
+      "strict": false,
+      "version": "1.0.0",
+      "category": "content-archive",
+      "keywords": ["wechat", "moments", "ocr", "macos", "archive"],
+      "skills": ["./skills/wechat-moments-archive"]
+    }
+  ]
+}

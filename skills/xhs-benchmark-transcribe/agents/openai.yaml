@@ -1,0 +1,4 @@
+interface:
+  display_name: "对标账号全量数据与文案提取"
+  short_description: "给一个小红书或抖音主页链接，抓取全部作品数据导出 Excel，并用 M 芯片 Mac 本机免费模型提取全部口播文案素材库"
+  default_prompt: "请使用 xhs-benchmark-transcribe 技能，抓取这个对标账号的全部作品数据导出 Excel，并把所有视频用本机脚本转成口播文案素材库，账号名「对标账号」，输出到 ~/Downloads/对标账号。我已在 Chrome 登录。链接："

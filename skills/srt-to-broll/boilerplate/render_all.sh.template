@@ -1,0 +1,42 @@
+#!/bin/bash
+set -e
+cd "$(dirname "$0")"
+
+# Composition ID → output filename mapping
+# Filename format: B##_t00-mm-ss_slug.mp4 (timecode = suggested insertion point)
+declare -a items=(
+  "B01-t00-00-34-EntityList:B01_t00-00-34_entity-list.mp4"
+  "B02-t00-00-46-Cutoff:B02_t00-00-46_cutoff.mp4"
+  "B03-t00-01-21-BackupTire:B03_t00-01-21_backup-tire.mp4"
+  "B04-t00-01-48-MooresLaw:B04_t00-01-48_moores-law.mp4"
+  "B05-t00-02-13-Transistor:B05_t00-02-13_transistor.mp4"
+  "B06-t00-02-30-EUV:B06_t00-02-30_euv.mp4"
+  "B07-t00-02-42-RoadBlock:B07_t00-02-42_roadblock.mp4"
+  "B08-t00-03-13-AtomLimit:B08_t00-03-13_atom-limit.mp4"
+  "B09-t00-03-27-SignalFlow:B09_t00-03-27_signal-flow.mp4"
+  "B10-t00-03-50-MooreVsTao:B10_t00-03-50_moore-vs-tao.mp4"
+  "B11-t00-04-28-Waterpipe:B11_t00-04-28_waterpipe.mp4"
+  "B12-t00-04-46-Factory:B12_t00-04-46_factory.mp4"
+  "B13-t00-05-11-FourLayers:B13_t00-05-11_four-layers.mp4"
+  "B14-t00-05-20-DataPoints:B14_t00-05-20_data-points.mp4"
+  "B15-t00-05-47-USBlockade:B15_t00-05-47_us-blockade.mp4"
+  "B16-t00-06-13-SixtyYears:B16_t00-06-13_sixty-years.mp4"
+  "B17-t00-06-32-TauTao:B17_t00-06-32_tau-tao.mp4"
+  "B18-t00-06-43-Companies:B18_t00-06-43_companies.mp4"
+  "B19-t00-08-23-SwordOut:B19_t00-08-23_sword-out.mp4"
+)
+
+total=${#items[@]}
+i=0
+for pair in "${items[@]}"; do
+  i=$((i+1))
+  id="${pair%%:*}"
+  out="${pair#*:}"
+  echo ""
+  echo "==== [$i/$total] $id → out/$out ===="
+  npx remotion render "$id" "out/$out" --log=error
+done
+
+echo ""
+echo "All $total renders complete."
+ls -la out/

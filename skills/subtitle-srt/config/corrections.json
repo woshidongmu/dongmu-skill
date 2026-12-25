@@ -1,0 +1,216 @@
+{
+  "_comment": "ASR error corrections per 短视频字幕工作流.md. Two sections: 'unconditional' = always replace (technical/brand vocabulary), 'contextual' = replace only when one of 'context_keywords' appears within 'window' lines. Longer phrases must come first within unconditional[] to match greedily.",
+  "unconditional": [
+    [
+      "X rapic",
+      "Anthropic"
+    ],
+    [
+      "anrly",
+      "Anthropic"
+    ],
+    [
+      "anthraic",
+      "Anthropic"
+    ],
+    [
+      "Anthraic",
+      "Anthropic"
+    ],
+    [
+      "anthropic",
+      "Anthropic"
+    ],
+    [
+      "AI native",
+      "AI Native"
+    ],
+    [
+      "AINative",
+      "AI Native"
+    ],
+    [
+      "AInative",
+      "AI Native"
+    ],
+    [
+      "AI Native",
+      "AI Native"
+    ],
+    [
+      "agent",
+      "Agent"
+    ],
+    [
+      "Agent",
+      "Agent"
+    ],
+    [
+      "AGENT",
+      "Agent"
+    ],
+    [
+      "promp",
+      "Prompt"
+    ],
+    [
+      "prompt",
+      "Prompt"
+    ],
+    [
+      "Prompt",
+      "Prompt"
+    ],
+    [
+      "PROMPT",
+      "Prompt"
+    ],
+    [
+      "DEMO",
+      "Demo"
+    ],
+    [
+      "demo",
+      "Demo"
+    ],
+    [
+      "Demo",
+      "Demo"
+    ],
+    [
+      "no号",
+      "knowhow"
+    ],
+    [
+      "NO号",
+      "knowhow"
+    ],
+    [
+      "Knowhow",
+      "knowhow"
+    ],
+    [
+      "KnowHow",
+      "knowhow"
+    ],
+    [
+      "sop",
+      "SOP"
+    ],
+    [
+      "事情有复力",
+      "事情有复利"
+    ],
+    [
+      "我就报了",
+      "我就爆了"
+    ],
+    [
+      "那么多货",
+      "那么多的货"
+    ],
+    [
+      "艺人公司",
+      "一人公司"
+    ],
+    [
+      "追蜜",
+      "追觅"
+    ],
+    [
+      "于浩",
+      "俞浩"
+    ],
+    [
+      "树胜",
+      "速胜"
+    ],
+    [
+      "复力",
+      "复利"
+    ]
+  ],
+  "contextual": [
+    {
+      "from": "报文",
+      "to": "爆文",
+      "context_keywords": [
+        "传播",
+        "写",
+        "小红书",
+        "视频号",
+        "公众号",
+        "内容",
+        "阅读量",
+        "账号",
+        "标题"
+      ],
+      "window": 4
+    },
+    {
+      "_comment": "跟→更: ASR mishears 更 (post/update) as 跟 (follow). Fires only when content-volume keywords (条数/日更) are in the nearby window, so legit 跟 (跟着/跟我) elsewhere is unaffected.",
+      "from": "跟",
+      "to": "更",
+      "context_keywords": [
+        "100条",
+        "日更",
+        "更文",
+        "更视频",
+        "更新",
+        "条短视频",
+        "条内容"
+      ],
+      "window": 4
+    },
+    {
+      "_comment": "SQ 按语境改（规范：skill 语境 SQ→skill，SOP 语境 SQ→SOP）。原来无条件 SQ→SOP，会把 SQL 改成 SOPL（2026-10-02）",
+      "from": "SQ",
+      "to": "skill",
+      "context_keywords": [
+        "skill",
+        "Skill",
+        "技能",
+        "Agent",
+        "Claude",
+        "AI工作台",
+        "工作流"
+      ],
+      "window": 3
+    },
+    {
+      "from": "SQ",
+      "to": "SOP",
+      "context_keywords": [
+        "SOP",
+        "流程",
+        "标准",
+        "步骤",
+        "操作",
+        "手册",
+        "规范"
+      ],
+      "window": 3
+    }
+  ],
+  "number_normalization": {
+    "_comment": "Regex-based fixes for numerals per workflow doc. Applied to each subtitle line after segmentation.",
+    "rules": [
+      [
+        "(\\d+)\\.(\\d+)",
+        "\\1点\\2"
+      ],
+      [
+        "(\\d+)\\s*[~～]\\s*(\\d+)",
+        "\\1到\\2"
+      ],
+      [
+        "二六考研",
+        "26考研"
+      ],
+      [
+        "二六届",
+        "26届"
+      ]
+    ]
+  }
+}

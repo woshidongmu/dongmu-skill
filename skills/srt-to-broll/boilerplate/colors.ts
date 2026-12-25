@@ -1,0 +1,15 @@
+export const colors = {
+  bgDeep: "#070b1f",
+  bgMid: "#0e1235",
+  bgSoft: "#1a1f4a",
+  cyan: "#22d3ee",
+  cyanGlow: "rgba(34, 211, 238, 0.45)",
+  purple: "#a855f7",
+  purpleGlow: "rgba(168, 85, 247, 0.4)",
+  amber: "#fbbf24",
+  rose: "#f43f5e",
+  textPrimary: "#eef2ff",
+  textSecondary: "#94a3b8",
+  textMuted: "#64748b",
+  gridLine: "rgba(34, 211, 238, 0.08)",
+} as const;
