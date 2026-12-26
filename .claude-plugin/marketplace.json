@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "东木一线短视频制作、配乐混音与内容研究 AI Skills 工具箱",
-    "version": "1.2.0"
+    "version": "1.2.1"
   },
   "plugins": [
     {
@@ -13,7 +13,7 @@
       "description": "一键安装东木全部 Agent Skills（含 /dongmu 总调度台、口播呼吸字幕生成、慢呼吸锁拍动态 B-roll、专属配乐混音、对标转写、朋友圈归档）。",
       "source": "./",
       "strict": false,
-      "version": "1.2.0",
+      "version": "1.2.1",
       "category": "content-production",
       "keywords": [
         "dongmu",
@@ -39,7 +39,7 @@
       "description": "东木工具箱总调度台：自动串联短视频后期与对标研究技能，支持运行视频三位编号同款工作流（如 /dongmu 001）与静默更新检查。",
       "source": "./",
       "strict": false,
-      "version": "1.2.0",
+      "version": "1.2.1",
       "category": "content-production",
       "keywords": ["dongmu", "router", "short-video", "workflow", "chinese"],
       "skills": ["./skills/dongmu"]

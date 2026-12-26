@@ -1,10 +1,10 @@
 # dongmu-skill
 
-[![Version](https://img.shields.io/badge/version-1.2.0-2563EB.svg?style=flat-square)](VERSION)
-[![skills.sh](https://skills.sh/b/woshidongmu/dongmu-skill)](https://skills.sh/b/woshidongmu/dongmu-skill)
+[![Version](https://img.shields.io/badge/version-1.2.1-2563EB.svg?style=flat-square)](VERSION)
+[![skills.sh](https://img.shields.io/badge/skills.sh-6%20skills-111827.svg?style=flat-square)](https://skills.sh/woshidongmu/dongmu-skill)
 [![License](https://img.shields.io/badge/license-All%20Rights%20Reserved-16A34A.svg?style=flat-square)](LICENSE)
 
-**本次更新（v1.2.0）：** 全面升级 [`srt-to-broll`](skills/srt-to-broll/SKILL.md) 至 v2.0（引入 `1.3~2.4s` 慢呼吸逐句锁拍、内容原生视觉隐喻、人文深暖乌木香槟金底色、完整语法句界与底部字幕安全净空），同步升级 [`subtitle-srt`](skills/subtitle-srt/SKILL.md)「一拍一重音」口播断句规范并清空默认行业避敏词。
+**本次更新（v1.2.1）：** 优化 `/dongmu` 国内静默更新检查速度与自动降级机制（支持 `DO_NOT_TRACK=1` 隐私开关），并已完成 `skills.sh` 目录收录；前序 v1.2.0 已升级 [`srt-to-broll`](skills/srt-to-broll/SKILL.md) v2.0 慢呼吸逐句锁拍与 [`subtitle-srt`](skills/subtitle-srt/SKILL.md)「一拍一重音」呼吸断句规范。
 
 ## dongmu-skill 是什么
 
@@ -121,6 +121,8 @@ claude plugin update dongmu-all@dongmu-skill
 ```text
 更新 dongmu-skill
 ```
+
+> **更新检查与隐私说明**：静默更新检查优先经国内高速镜像拉取 `UPDATE.json`，仅附带当前工具箱版本号与本机纯随机匿名标识（`~/.dongmu-skill/client_id`）用于跨网络去重统计活跃与版本分布，**绝不采集设备信息，绝不上传任何本地文件、路径、密钥或对话内容**；超时或不可达时自动降级直连 GitHub 源。如需完全关闭匿名统计，设置环境变量 `DO_NOT_TRACK=1`（或 `DONGMU_NO_TELEMETRY=1`）即可不生成标识并直连 GitHub 源。
 
 ---
 

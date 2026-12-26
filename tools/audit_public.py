@@ -41,9 +41,11 @@ PRIVATE_SUBSTRINGS = (
     "ou_ded671",
     "cli_aa",
     "cli_aba",
-    "lx3k1r7rxn4",
+    "lx3k1r7rxn4.feishu.cn",
     "j6do2700cg",
 )
+
+ALLOWED_PUBLIC_UPDATE_ENDPOINT = "https://lx3k1r7rxn4.feishuapp.com/app/app_17jbrtyks1r/dongmu-skill/update.json"
 
 PRIVATE_FILENAME_RE = re.compile(
     r"(?i)(?:^|[._-])(?:credentials?|secrets?|cookies?|token|password|id_rsa|id_ed25519)(?:$|[._-])"
@@ -99,6 +101,11 @@ def main():
         for word in PRIVATE_SUBSTRINGS:
             if word.lower() in norm:
                 errors.append(f"[命中私密词 `{word}`] {rel}")
+
+        # 严控租户标识：除公开更新清单端点外，禁止任何其他 lx3k1r7rxn4 引用混入仓库
+        scrubbed = norm.replace(ALLOWED_PUBLIC_UPDATE_ENDPOINT.lower(), "")
+        if "lx3k1r7rxn4" in scrubbed:
+            errors.append(f"[命中非白名单租户域名 `lx3k1r7rxn4`] {rel}")
 
         if WINDOWS_USER_PATH_RE.search(raw_text):
             errors.append(f"[命中本机 Windows 路径] {rel}")

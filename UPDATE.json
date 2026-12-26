@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
-  "notice": "升级 srt-to-broll v2.0（慢呼吸逐句锁拍 + 原生语义隐喻 + 完整句界与字幕净空）与 subtitle-srt 一拍一重音呼吸断句规范",
+  "version": "1.2.1",
+  "notice": "优化 /dongmu 国内静默更新检查速度与自动降级机制，支持 DO_NOT_TRACK 隐私开关",
   "details_url": "https://github.com/woshidongmu/dongmu-skill/commits/main"
 }
